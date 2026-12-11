@@ -1,0 +1,22 @@
+name: yoklama
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  yokla:
+    strategy:
+      fail-fast: false
+      matrix:
+        makine: [windows-11-arm, windows-2025, windows-2022]
+    runs-on: ${{ matrix.makine }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Yoklama
+        shell: powershell
+        run: ./yoklama.ps1 -Cikti rapor
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rapor-${{ matrix.makine }}
+          path: rapor/
